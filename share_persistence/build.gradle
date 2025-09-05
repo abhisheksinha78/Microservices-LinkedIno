@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'io.spring.dependency-management' version '1.1.3'
+}
+
+group = 'com.Microservice-LinkedIno'
+version = '0.0.1-SNAPSHOT'
+description = 'share-persistence'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withJavadocJar()
+    withSourcesJar()
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:3.5.5" // ✅ manage versions
+    }
+}
+
+dependencies {
+// JPA (entities & repositories)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+// Validation API (for @NotNull, @Email, etc.)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+// Web (for MultipartFile, controllers, REST APIs)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+// Jackson (JSON serialization/deserialization)
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.17.2'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.17.2'
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+// Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+}
+
+
+

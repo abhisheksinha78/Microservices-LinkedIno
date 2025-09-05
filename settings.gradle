@@ -1,0 +1,12 @@
+rootProject.name = 'Microservices-LinkedIno'
+include("AuthService")
+include("userService")
+include("ConnectionService")
+include("PostService")
+include("JobService")
+include("Notification")
+include("MessageService")
+include("Group")
+include("share_persistence")
+include("Apigateway")
+
